@@ -1,0 +1,283 @@
+{
+  "scope": "Prepared test data only; no correction training data or model artifacts.",
+  "subsets": [
+    {
+      "dataset": "hotpotqa",
+      "subset": "bridge",
+      "queries": 300,
+      "documents": 1498,
+      "devices": 8,
+      "files": [
+        {
+          "path": "datasets/test/hotpotqa/bridge/docs.json",
+          "bytes": 859255,
+          "sha256": "afcbe08477e70a9138b2dbcf18cb288e2ed20ce2e40cf1975a069fa9bee68d1f"
+        },
+        {
+          "path": "datasets/test/hotpotqa/bridge/aug.json",
+          "bytes": 3401599,
+          "sha256": "279e0429f937b916cebbc1e716b8314ed556bd0370cf5403d957eb1880732a57"
+        },
+        {
+          "path": "datasets/test/hotpotqa/bridge/devices.json",
+          "bytes": 13977,
+          "sha256": "8a67b46dbfea4023fd6fc767412890f3a34844956025d7f6fbdadab91e66cb6c"
+        }
+      ],
+      "incomplete_augmentation_count": 0,
+      "incomplete_augmentation_ids": []
+    },
+    {
+      "dataset": "hotpotqa",
+      "subset": "comparison",
+      "queries": 300,
+      "documents": 1448,
+      "devices": 8,
+      "files": [
+        {
+          "path": "datasets/test/hotpotqa/comparison/docs.json",
+          "bytes": 734289,
+          "sha256": "c4908aac2982a1c44c6e76f05de32d08f8559b39d3e39e4ebc9271c53b8448f2"
+        },
+        {
+          "path": "datasets/test/hotpotqa/comparison/aug.json",
+          "bytes": 3123088,
+          "sha256": "68d4a1c7c523e6ded71a1ff37b6abe3e0a1b035211e0c3b9a7e9d73737ba14d8"
+        },
+        {
+          "path": "datasets/test/hotpotqa/comparison/devices.json",
+          "bytes": 13477,
+          "sha256": "cd6d18a6e7eafd67456cdc8ef8cfbde28d9e0e529d800c70d470ba5c1029aab4"
+        }
+      ],
+      "incomplete_augmentation_count": 0,
+      "incomplete_augmentation_ids": []
+    },
+    {
+      "dataset": "2wikimultihopqa",
+      "subset": "bridge_comparison",
+      "queries": 300,
+      "documents": 1334,
+      "devices": 8,
+      "files": [
+        {
+          "path": "datasets/test/2wikimultihopqa/bridge_comparison/docs.json",
+          "bytes": 658687,
+          "sha256": "60ddade1d0da5ef4a26d85bc6c759d063b268e0c9f0860284930c4ee856e4275"
+        },
+        {
+          "path": "datasets/test/2wikimultihopqa/bridge_comparison/aug.json",
+          "bytes": 3187220,
+          "sha256": "26ecd6782a8c950e216e0d8994b4ae2d3f1f88adaf6d8990b06b475d012a7279"
+        },
+        {
+          "path": "datasets/test/2wikimultihopqa/bridge_comparison/devices.json",
+          "bytes": 12337,
+          "sha256": "89fb236d316ecc4a88387ce981350f4736d9493b36e18bad10e52cdee338f6d3"
+        }
+      ],
+      "incomplete_augmentation_count": 3,
+      "incomplete_augmentation_ids": [
+        "424",
+        "1014",
+        "1170"
+      ]
+    },
+    {
+      "dataset": "2wikimultihopqa",
+      "subset": "comparison",
+      "queries": 300,
+      "documents": 1336,
+      "devices": 8,
+      "files": [
+        {
+          "path": "datasets/test/2wikimultihopqa/comparison/docs.json",
+          "bytes": 540429,
+          "sha256": "de486c5e7bf2ac97376a10d88f9ea71d94183587586784981ffdeeb01309c943"
+        },
+        {
+          "path": "datasets/test/2wikimultihopqa/comparison/aug.json",
+          "bytes": 2873695,
+          "sha256": "2a2ee8f0e034e211e47876ea2ab4a7be0e4c05d65ed0ff7aac29f4569740d9b3"
+        },
+        {
+          "path": "datasets/test/2wikimultihopqa/comparison/devices.json",
+          "bytes": 12357,
+          "sha256": "74ca2647496cccf0cc04eef5ab34f5f9148246648f8056cd0c464ca604a775f4"
+        }
+      ],
+      "incomplete_augmentation_count": 1,
+      "incomplete_augmentation_ids": [
+        "985"
+      ]
+    },
+    {
+      "dataset": "2wikimultihopqa",
+      "subset": "inference",
+      "queries": 300,
+      "documents": 963,
+      "devices": 8,
+      "files": [
+        {
+          "path": "datasets/test/2wikimultihopqa/inference/docs.json",
+          "bytes": 663796,
+          "sha256": "a98c2e5a04d0004b64c1d9d1b68e80af749a90c1baa20fd4a68fbbd021e60a95"
+        },
+        {
+          "path": "datasets/test/2wikimultihopqa/inference/aug.json",
+          "bytes": 3331624,
+          "sha256": "b8fd42eeeab8af2a8284a3aeaaf0e9716c069418fa3a77fc9c680854d2ba6ab6"
+        },
+        {
+          "path": "datasets/test/2wikimultihopqa/inference/devices.json",
+          "bytes": 8664,
+          "sha256": "7bf9258732df206e673ab370af82312452093b2337a9d1ede58f47b501a83898"
+        }
+      ],
+      "incomplete_augmentation_count": 11,
+      "incomplete_augmentation_ids": [
+        "76",
+        "98",
+        "179",
+        "229",
+        "471",
+        "663",
+        "747",
+        "865",
+        "867",
+        "887",
+        "958"
+      ]
+    },
+    {
+      "dataset": "2wikimultihopqa",
+      "subset": "compositional",
+      "queries": 300,
+      "documents": 889,
+      "devices": 8,
+      "files": [
+        {
+          "path": "datasets/test/2wikimultihopqa/compositional/docs.json",
+          "bytes": 491073,
+          "sha256": "449b8b68fc200be09b6805796bd1815548a8fb5736da44d9879a2fedc174929a"
+        },
+        {
+          "path": "datasets/test/2wikimultihopqa/compositional/aug.json",
+          "bytes": 3006238,
+          "sha256": "efc190296163e8d97c9a74404cfda7a56781b92ee64a6cb66b5c4c2bc8a87bdb"
+        },
+        {
+          "path": "datasets/test/2wikimultihopqa/compositional/devices.json",
+          "bytes": 7998,
+          "sha256": "5f87d80e0c4fb5a1482243e72f6ce4c1511eb3b728b784109eb02eedcab84186"
+        }
+      ],
+      "incomplete_augmentation_count": 0,
+      "incomplete_augmentation_ids": []
+    },
+    {
+      "dataset": "popqa",
+      "subset": "total",
+      "queries": 300,
+      "documents": 1479,
+      "devices": 8,
+      "files": [
+        {
+          "path": "datasets/test/popqa/total/docs.json",
+          "bytes": 946511,
+          "sha256": "a7674fd6e5d36ff9312c01ed92a04e03d6f733c139cc9ac9b362ecedf7747d23"
+        },
+        {
+          "path": "datasets/test/popqa/total/aug.json",
+          "bytes": 3588236,
+          "sha256": "fa032fcb3ddefade9ade428016f54b256d370aa9f17ad8cc5d6ab55a8c76e9d2"
+        },
+        {
+          "path": "datasets/test/popqa/total/devices.json",
+          "bytes": 13787,
+          "sha256": "56efa1a357dc214eaf04f94f2d89c1c77481086b8f779e648cdb42f7535df1a1"
+        }
+      ],
+      "incomplete_augmentation_count": 0,
+      "incomplete_augmentation_ids": []
+    },
+    {
+      "dataset": "complexwebquestions",
+      "subset": "total",
+      "queries": 300,
+      "documents": 1372,
+      "devices": 8,
+      "files": [
+        {
+          "path": "datasets/test/complexwebquestions/total/docs.json",
+          "bytes": 880567,
+          "sha256": "0dbffc6f2320ead48e093b538e930571a5672c7ddb50aaf6925f56febb99d436"
+        },
+        {
+          "path": "datasets/test/complexwebquestions/total/aug.json",
+          "bytes": 3641198,
+          "sha256": "5319218cbc91ff4bd3dd30fd2f1e46185dbe81adcbca9d104e833c09434c1156"
+        },
+        {
+          "path": "datasets/test/complexwebquestions/total/devices.json",
+          "bytes": 12717,
+          "sha256": "4eabae9f6ba3a33612bc2e6cf1c7fdef41e6b7ae80cab495ea88ae7db8bff01f"
+        }
+      ],
+      "incomplete_augmentation_count": 0,
+      "incomplete_augmentation_ids": []
+    },
+    {
+      "dataset": "smartbench",
+      "subset": "document",
+      "queries": 191,
+      "documents": 766,
+      "devices": 8,
+      "files": [
+        {
+          "path": "datasets/test/smartbench/document/docs.json",
+          "bytes": 316627,
+          "sha256": "deb1955f54e480e355d8a6a40840fa3aa7c1c00373db504d32b904034b78fdb4"
+        },
+        {
+          "path": "datasets/test/smartbench/document/aug.json",
+          "bytes": 1262861,
+          "sha256": "2480143cec8aa28803c1ece92c10c2d7c9e124e67ee300b0342f4657dd3003d9"
+        },
+        {
+          "path": "datasets/test/smartbench/document/devices.json",
+          "bytes": 6891,
+          "sha256": "d96ef935ea073f429eba1a56d6ab049b3fe3b16d99f12a604d2d046d468dec87"
+        }
+      ],
+      "incomplete_augmentation_count": 0,
+      "incomplete_augmentation_ids": []
+    },
+    {
+      "dataset": "smartbench",
+      "subset": "personal",
+      "queries": 188,
+      "documents": 689,
+      "devices": 8,
+      "files": [
+        {
+          "path": "datasets/test/smartbench/personal/docs.json",
+          "bytes": 264352,
+          "sha256": "2ef9bd71820e2548afb69d09e0a55e5aa5890faac0598109ef3524a928fab275"
+        },
+        {
+          "path": "datasets/test/smartbench/personal/aug.json",
+          "bytes": 1135273,
+          "sha256": "1b9460ee77fc56a923ec24168cbeb0407e186fb4f358b113f4dfafe17123b948"
+        },
+        {
+          "path": "datasets/test/smartbench/personal/devices.json",
+          "bytes": 6198,
+          "sha256": "a715faed5326f5e3f05f2f45a8352f09cb2e7c8fa17e7638aa8e2de68e8ecc05"
+        }
+      ],
+      "incomplete_augmentation_count": 0,
+      "incomplete_augmentation_ids": []
+    }
+  ]
+}

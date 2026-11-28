@@ -10,7 +10,6 @@ __pycache__/
 models/
 artifacts/
 datasets/
-dataset.tar.gz
 results/
 eval/
 logs/

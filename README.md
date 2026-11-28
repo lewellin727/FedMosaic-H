@@ -52,15 +52,16 @@ GPTQModel requires a compatible CUDA build environment.
 
 ## Data and Configuration
 
-Experiments use LLaMA3.2-1B-Instruct with HotpotQA, 2WikiMultihopQA, PopQA, ComplexWebQuestions, and SmartBench. Dataset and pretrained artifact download links are pending.
+Experiments use LLaMA3.2-1B-Instruct with HotpotQA, 2WikiMultihopQA, PopQA, ComplexWebQuestions, and SmartBench. The prepared test data are included in [dataset.tar.gz](dataset.tar.gz). Correction training data and pretrained artifacts are not included.
 
-Extract the prepared archive at the repository root when available:
+Verify and extract the prepared archive at the repository root:
 
 ```bash
+sha256sum -c dataset.tar.gz.sha256
 tar -xzf dataset.tar.gz
 ```
 
-Expected layout: `datasets/<train|test>/<dataset>/<subset>/`, with `docs.json`, `aug.json`, and `devices.json` for device workflows. See [src/data.py](src/data.py) for the format.
+The archive contains `datasets/test/<dataset>/<subset>/` for 10 subsets (2,779 queries), each with `docs.json`, `aug.json`, and `devices.json`. The 2WQA Bridge directory is named `bridge_comparison`. See [dataset-manifest.json](dataset-manifest.json) for counts and file hashes. Original incomplete augmentation records are retained and handled by the existing filtering code. Server correction training requires separate public training data; device workflows require correction and reliability artifacts.
 
 Set resource paths in [config.yaml](config.yaml):
 
