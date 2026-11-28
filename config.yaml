@@ -1,0 +1,151 @@
+# FedMosaic-H release configuration. Run commands from the repository root.
+# Inherited algorithm defaults are preserved; the original config is in docs/reference/.
+project:
+  name: FedMosaic-H
+  artifact_namespace: fedmosaic_plus
+  artifact_variant: 20260918-c8
+
+paths:
+  artifact_root: artifacts
+  model_root: models
+  dataset_dir: datasets
+  cache_dir: artifacts/cache
+  results_dir: results
+  eval_dir: eval
+  logs_dir: logs
+
+# Main device workflows use test; correction will read train independently.
+data:
+  split: test
+  device_count: 8
+
+models:
+  llama3.2-1b-instruct: models/Llama-3.2-1B-Instruct
+  # Missing locally: set this to a verified Instruct checkpoint before 8B runs.
+  llama3-8b-instruct: null
+
+prep_dataset:
+  retrieve:
+    sample_size: 300
+    retrieve_size: 5
+  split:
+    device_size: 8
+    random_seed: 42
+    alpha: 0.1
+    split_type: dense
+    split_model: all-MiniLM-L6-v2
+    split_model_path: models/all-MiniLM-L6-v2
+  augment:
+    max_new_tokens: 512
+    temperature: 0.7
+    top_k: 20
+
+offline:
+  device_bits: {0: 2, 1: 2, 2: 3, 3: 3, 4: 4, 5: 4, 6: 8, 7: 8}
+  clustering:
+    C: 5
+    random_seed: 42
+    eval_topk: 3
+
+train:
+  lora_rank: 2
+  lora_alpha: 32
+  target_modules: [down_proj, gate_proj, up_proj]
+  lr: 3e-4
+  mask_lr: 3e-1
+  lambda_l1: 1e-4
+  lambda_reliability: 1e-6  # Requires actual LoRA source_bits at mask-training entry.
+  reliability_file: artifacts/correction/runs/correction/reliability/reliability.pt
+  lora_epoch: 3
+  mask_epoch: 10
+  batch_size: 1
+  mask_batch_size: 1
+  save_dir: artifacts/adapters
+  lora_output_dir: artifacts/training/lora
+  mask_output_dir: artifacts/training/masks
+
+online:
+  correction_scale: 1.0  # Scale only the U/V correction term.
+  correction_checkpoint: artifacts/correction/runs/correction/uv/best_checkpoint.pt
+  reliability_file: artifacts/correction/runs/correction/reliability/reliability.pt
+
+rank:
+  retrieval_K: 5
+  rank_K: 5
+  threshold: 0.5
+  lambda_ol: 0.8
+  rank_model_path: models/bge-reranker-v2-m3
+
+# Shared GPTQ quantization registry and frozen calibration recipe.
+quant:
+  backend: gptqmodel
+  algorithm: gptq
+  gptqmodel_version: 4.2.5
+  base_model_path: models/Llama-3.2-1B-Instruct
+  bits:
+  - 2
+  - 3
+  - 4
+  - 8
+  selected_bits: 4
+  group_size: 128
+  sym: true
+  desc_act: true
+  damp_percent: 0.05
+  compute_dtype: bfloat16
+  runtime_backend: torch
+  model_paths:
+    2: artifacts/quantized/gptq/2bit-g128
+    3: artifacts/quantized/gptq/3bit-g128
+    4: artifacts/quantized/gptq/4bit-g128
+    8: artifacts/quantized/gptq/8bit-g128
+  calibration:
+    source: datasets/quant_calibration/wiki.train.tokens
+    output_dir: datasets/quant_calibration/wikitext103-v1
+    samples: 256
+    validation_samples: 1
+    sequence_length: 1024
+    reservoir_size: 4096
+    min_characters: 200
+    seed: 42
+
+# Correction training and held-out reliability estimation.
+# Shared seed for the new correction entrypoint; inherited pipeline seeds stay unchanged.
+seed: 42
+
+correction:
+  precisions: [2, 3, 4, 8]
+  combinations_per_query: 8
+  p: 8  # Initial experiment setting; distinct from LoRA rank.
+  v_init_std: 0.01  # U starts at zero.
+  data:
+    split: train
+    queries_per_subset: 1000
+    reliability_ratio: 0.1
+  public_lora:
+    adapter_dir: artifacts/correction/lora
+    gpus: [0, 1, 2, 3]
+    workers_per_gpu: 4
+    epochs: 3  # Public document LoRA training, separate from U/V epochs.
+    index_file: artifacts/correction/runs/public-lora/index.json
+  training:
+    gpus: [0, 1, 2, 3]  # One DDP process per GPU; global batch remains 8
+    epochs: 30  # Maximum; held-out QA loss controls early stopping.
+    weights_cache: null  # Recompute for the new plan; no stale correction cache.
+    early_stopping:
+      patience: 3
+      min_delta: 0.005
+    optimizer: adamw  # weight_decay=0; explicit U/V L2 regularizer below.
+    max_length: 512  # Prompt + answer; overlong QA raises.
+    checkpoint_every_steps: 500  # Save every 500 optimizer steps, and at epoch end.
+    learning_rate: 1.0e-4  # Peak learning rate.
+    lr_schedule: constant_with_warmup
+    warmup_steps: 30
+    batch_size: 1
+    prefetch_batches: 0  # CPU LoRA batches ahead; disabled after no speedup in GPU benchmark
+    gradient_accumulation_steps: 8
+    regularization: 1.0e-6  # mu * sum(U^2 + V^2)
+    same_precision_ratio: 0.3  # 30% same precision, 70% mixed.
+  reliability:
+    checkpoint: artifacts/correction/runs/correction/uv/best_checkpoint.pt
+  save_dir: artifacts/correction

@@ -1,0 +1,20 @@
+torch==2.8.0
+numpy==2.2.6
+transformers==4.57.1
+scipy==1.15.3
+tqdm==4.67.1
+peft==0.17.0
+datasets==4.0.0
+k-means-constrained==0.7.2
+trl==0.20.0
+FlagEmbedding==1.3.5
+PyYAML==6.0.3
+# Streaming correction dataset sampling
+ijson==3.5.0
+scikit-learn==1.7.2
+accelerate==1.13.0
+safetensors==0.7.0
+packaging==26.0
+joblib==1.5.3
+
+# Also install gptqmodel==4.2.5 as described in README.md.
